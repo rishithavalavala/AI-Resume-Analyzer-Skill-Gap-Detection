@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>AI Resume Analyzer with Skill Gap Detection</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <textarea
+                name="job_description"
+                placeholder="Paste Job Description here..."
+                required></textarea>
+
+            <input
+                type="file"
+                name="resume"
+                accept=".pdf,.docx"
+                required>
+
+            <button type="submit">Analyze Resume</button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="card">
+
+            <h2>ATS Match Score: {{ result.score }}%</h2>
+
+            <h3>Resume Skills</h3>
+            <p>{{ result.resume_skills | join(', ') }}</p>
+
+            <h3>Job Description Skills</h3>
+            <p>{{ result.jd_skills | join(', ') }}</p>
+
+            <h3>Missing Skills</h3>
+            <p>{{ result.missing_skills | join(', ') }}</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
